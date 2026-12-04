@@ -185,7 +185,7 @@ export async function evaluateAction(action = {}, { authorize, requireReview = f
     try {
       await eventDispatcher('notifications:publish', {
         id: `governance:${decision.id}`,
-        source: 'governance',
+        source: 'cognitive-governance',
         kind: 'action_required',
         title: 'Aprovação necessária',
         message: decision.reason || `A ação ${decision.tool} aguarda sua aprovação.`,
@@ -297,7 +297,7 @@ export async function resolveConfirmation({ sessionId, decisionId, approved } = 
   // de a LLM interpretar uma frase de continuação. A decisão já é durável,
   // portanto falhar ao acordar o worker não a desfaz.
   if (approved && !deferResume) {
-    try { await eventDispatcher('governance:approved', { sessionId, decisionId: decision.id }) } catch { /* worker pode estar indisponível */ }
+    try { await eventDispatcher('cognitive-governance:approved', { sessionId, decisionId: decision.id }) } catch { /* worker pode estar indisponível */ }
   }
   return { id: decision.id, status: decision.status }
 }

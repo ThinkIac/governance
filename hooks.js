@@ -38,7 +38,7 @@ export async function resolveStructuredSubmission(payload = {}, dependencies = {
 }
 
 export async function onStructuredInputResolve(payload = {}) {
-  /** @register_hook logos:governance:resolve */
+  /** @register_hook logos:cognitive-governance:resolve */
 
   return resolveStructuredSubmission(payload)
 }
